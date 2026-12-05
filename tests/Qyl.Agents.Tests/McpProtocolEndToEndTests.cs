@@ -1,8 +1,8 @@
 namespace Qyl.Agents.Tests;
 
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text.Json;
-using ANcpLua.Roslyn.Utilities.Testing.AgentTesting;
 using AwesomeAssertions;
 using Protocol;
 using Xunit;
@@ -100,10 +100,10 @@ public sealed class McpProtocolEndToEndTests
         await _handler.HandleAsync(request, TestContext.Current.CancellationToken);
 
         var span = collector.FindSingle("execute_tool add");
-        span.AssertTag("gen_ai.operation.name", "execute_tool");
-        span.AssertTag("gen_ai.tool.name", "add");
-        span.AssertTag("gen_ai.tool.type", "function");
-        span.AssertStatus(ActivityStatusCode.Ok);
+        span.GetTagItem("gen_ai.operation.name").Should().Be("execute_tool");
+        span.GetTagItem("gen_ai.tool.name").Should().Be("add");
+        span.GetTagItem("gen_ai.tool.type").Should().Be("function");
+        span.Status.Should().Be(ActivityStatusCode.Ok);
     }
 
     [Fact]
@@ -166,8 +166,8 @@ public sealed class McpProtocolEndToEndTests
         await _handler.HandleAsync(request, TestContext.Current.CancellationToken);
 
         var span = collector.FindSingle("execute_tool add");
-        span.AssertTag("server.name", "calc-server");
-        span.AssertTag("gen_ai.system", "mcp");
+        span.GetTagItem("server.name").Should().Be("calc-server");
+        span.GetTagItem("gen_ai.system").Should().Be("mcp");
     }
 
     [Fact]
@@ -182,9 +182,9 @@ public sealed class McpProtocolEndToEndTests
         var transportSpans = collector.Where("tools/call");
         transportSpans.Should().NotBeEmpty();
         var transport = transportSpans[0];
-        transport.AssertTag("mcp.method.name", "tools/call");
-        transport.AssertHasTag("jsonrpc.request.id");
-        transport.AssertKind(ActivityKind.Server);
+        transport.GetTagItem("mcp.method.name").Should().Be("tools/call");
+        transport.GetTagItem("jsonrpc.request.id").Should().NotBeNull();
+        transport.Kind.Should().Be(ActivityKind.Server);
     }
 
     private static JsonRpcRequest MakeRequest(string method)
@@ -205,5 +205,35 @@ public sealed class McpProtocolEndToEndTests
             Method = "tools/call",
             Params = JsonDocument.Parse(json).RootElement
         };
+    }
+
+    /// <summary>
+    ///     Records the activities that one source stops during a test. It replaces the collector of
+    ///     ANcpLua.Roslyn.Utilities.Testing.AgentTesting, which that repository removed on 2026-04-19.
+    /// </summary>
+    private sealed class ActivityCollector : IDisposable
+    {
+        private readonly ConcurrentQueue<Activity> _stopped = new();
+        private readonly ActivityListener _listener;
+
+        public ActivityCollector(string sourceName)
+        {
+            _listener = new ActivityListener
+            {
+                ShouldListenTo = source => source.Name == sourceName,
+                Sample = static (ref ActivityCreationOptions<ActivityContext> _) =>
+                    ActivitySamplingResult.AllDataAndRecorded,
+                ActivityStopped = _stopped.Enqueue
+            };
+            ActivitySource.AddActivityListener(_listener);
+        }
+
+        public IReadOnlyList<Activity> Where(string operationNamePrefix) =>
+            [.. _stopped.Where(a => a.OperationName.StartsWith(operationNamePrefix, StringComparison.Ordinal))];
+
+        public Activity FindSingle(string operationNamePrefix) =>
+            Where(operationNamePrefix).Should().ContainSingle().Which;
+
+        public void Dispose() => _listener.Dispose();
     }
 }

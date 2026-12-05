@@ -84,8 +84,7 @@ internal static class ServerExtractor
             return DiagnosticFlow.Ok(default(EquatableArray<ToolModel>)).Warn(warning);
         }
 
-        var awaitable = new AwaitableContext(compilation);
-        var toolFlows = toolMethods.Select(m => ToolExtractor.Extract(m, compilation, awaitable, cancellationToken));
+        var toolFlows = toolMethods.Select(m => ToolExtractor.Extract(m, compilation, cancellationToken));
         var collected = DiagnosticFlow.Collect(toolFlows);
 
         return collected.Then(tools =>
@@ -123,9 +122,8 @@ internal static class ServerExtractor
         if (resourceMethods.Count == 0)
             return DiagnosticFlow.Ok(default(EquatableArray<ResourceModel>));
 
-        var awaitable = new AwaitableContext(compilation);
         var resourceFlows = resourceMethods.Select(m =>
-            ResourceExtractor.Extract(m, compilation, awaitable, cancellationToken));
+            ResourceExtractor.Extract(m, compilation, cancellationToken));
         var collected = DiagnosticFlow.Collect(resourceFlows);
 
         return collected.Then(resources =>
@@ -163,9 +161,8 @@ internal static class ServerExtractor
         if (promptMethods.Count == 0)
             return DiagnosticFlow.Ok(default(EquatableArray<PromptModel>));
 
-        var awaitable = new AwaitableContext(compilation);
         var promptFlows = promptMethods.Select(m =>
-            PromptExtractor.Extract(m, compilation, awaitable, cancellationToken));
+            PromptExtractor.Extract(m, compilation, cancellationToken));
         var collected = DiagnosticFlow.Collect(promptFlows);
 
         return collected.Then(prompts =>

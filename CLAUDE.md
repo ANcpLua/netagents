@@ -21,14 +21,18 @@ This is the source of truth for `netagents`, the `.agents` package manager and c
 
 ## Runtime/compiler context
 
-- C# 14 and .NET 10 are the baseline.
-- `Qyl.Agents.Abstractions` stays `netstandard2.0`.
+- The packages target .NET 10: `NetAgents`, `Qyl.Agents` and `Qyl.ChatKit` are `net10.0`.
+- `Qyl.Agents.Abstractions` and `Qyl.Agents.Generator` stay `netstandard2.0`.
+- The SDK is 11.0.100 (`global.json`, since 2026-12-05), so the compiler speaks C# 15. `ANcpLua.Roslyn.Utilities`
+  moved to .NET 11 on 2026-11-23 and its `.Testing` project targets only `net11.0`; the three test projects target
+  `net11.0` with it.
 
 ## Build and verification
 
 - `dotnet build`
 - `dotnet test --project tests/NetAgents.Tests/NetAgents.Tests.csproj`
 - `dotnet test --project tests/Qyl.Agents.Generator.Tests/Qyl.Agents.Generator.Tests.csproj`
+- `dotnet test --project tests/Qyl.Agents.Tests/Qyl.Agents.Tests.csproj`
 
 ## Architecture map
 
@@ -76,9 +80,14 @@ shared/Polyfills/                  # netstandard2.0 polyfills for Abstractions +
 
 - `Qyl.Agents.Generator` -> `ANcpLua.Roslyn.Utilities`
 - `Qyl.Agents.Generator.Tests` -> `ANcpLua.Roslyn.Utilities.Testing`
-- `Qyl.Agents.Tests` -> `ANcpLua.Roslyn.Utilities.Testing.AgentTesting`
+- `NetAgents` and `Qyl.Agents.Tests` load `ANcpLua.Roslyn.Utilities` as an analyzer, next to the generator.
 
-These resolve to `../ANcpLua.Roslyn.Utilities/` as a sibling repo on disk.
+These resolve to `../ANcpLua.Roslyn.Utilities/` as a sibling repo on disk. CI checks out that repository's `main` as
+it stands at run time, so a breaking change there fails this repository's next run. Every CI run from 2026-10-11 to
+2026-12-03 failed that way: on its `net11.0` targets, on `AwaitableContext` (removed there 2026-04-21) and on
+`.Testing.AgentTesting` (moved out 2026-04-19). `Qyl.Agents.Tests` keeps its span collector in
+`McpProtocolEndToEndTests`; the successor package `ANcpLua.Agents.Testing` 2.0.7 would bring 18 dependencies,
+among them xunit.v3 4.0.
 
 ## Code style defaults
 

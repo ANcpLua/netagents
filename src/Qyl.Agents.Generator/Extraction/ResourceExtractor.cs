@@ -10,7 +10,6 @@ internal static class ResourceExtractor
     public static DiagnosticFlow<ResourceModel> Extract(
         IMethodSymbol method,
         Compilation compilation,
-        AwaitableContext awaitable,
         CancellationToken cancellationToken)
     {
         var guardFlow = SemanticGuard.ForMethod(method)
@@ -23,7 +22,7 @@ internal static class ResourceExtractor
         if (guardFlow.IsFailed)
             return DiagnosticFlow.Fail<ResourceModel>(guardFlow.Diagnostics);
 
-        var (returnKind, resultTypeFqn, isBinary) = ClassifyResourceReturnType(method, awaitable);
+        var (returnKind, resultTypeFqn, isBinary) = ClassifyResourceReturnType(method);
 
         if (returnKind is null)
             return DiagnosticFlow.Fail<ResourceModel>(DiagnosticInfo.Create(
@@ -52,7 +51,7 @@ internal static class ResourceExtractor
     }
 
     private static (ReturnKind? Kind, string ResultFqn, bool IsBinary) ClassifyResourceReturnType(
-        IMethodSymbol method, AwaitableContext awaitable)
+        IMethodSymbol method)
     {
         // Sync string return
         if (method.ReturnType.SpecialType == SpecialType.System_String)
@@ -64,9 +63,9 @@ internal static class ResourceExtractor
 
         var ret = method.ReturnType;
 
-        if (awaitable.IsTaskLike(ret) && ret is INamedTypeSymbol namedRet)
+        if (ret.IsTaskType() && ret is INamedTypeSymbol namedRet)
         {
-            var resultType = awaitable.GetTaskResultType(ret);
+            var resultType = ret.GetTaskResultType();
             if (resultType is not null)
             {
                 var original = namedRet.OriginalDefinition.ToDisplayString();

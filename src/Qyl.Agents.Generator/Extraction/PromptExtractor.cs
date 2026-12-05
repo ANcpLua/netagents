@@ -11,7 +11,6 @@ internal static class PromptExtractor
     public static DiagnosticFlow<PromptModel> Extract(
         IMethodSymbol method,
         Compilation compilation,
-        AwaitableContext awaitable,
         CancellationToken cancellationToken)
     {
         var guardFlow = SemanticGuard.ForMethod(method)
@@ -24,7 +23,7 @@ internal static class PromptExtractor
         if (guardFlow.IsFailed)
             return DiagnosticFlow.Fail<PromptModel>(guardFlow.Diagnostics);
 
-        var (returnKind, resultTypeFqn, isStructured) = ClassifyPromptReturnType(method, awaitable);
+        var (returnKind, resultTypeFqn, isStructured) = ClassifyPromptReturnType(method);
 
         if (returnKind is null)
             return DiagnosticFlow.Fail<PromptModel>(DiagnosticInfo.Create(
@@ -54,7 +53,7 @@ internal static class PromptExtractor
     }
 
     private static (ReturnKind? Kind, string ResultFqn, bool IsStructured) ClassifyPromptReturnType(
-        IMethodSymbol method, AwaitableContext awaitable)
+        IMethodSymbol method)
     {
         // Sync string return
         if (method.ReturnType.SpecialType == SpecialType.System_String)
@@ -66,9 +65,9 @@ internal static class PromptExtractor
 
         var ret = method.ReturnType;
 
-        if (awaitable.IsTaskLike(ret) && ret is INamedTypeSymbol namedRet)
+        if (ret.IsTaskType() && ret is INamedTypeSymbol namedRet)
         {
-            var resultType = awaitable.GetTaskResultType(ret);
+            var resultType = ret.GetTaskResultType();
             if (resultType is not null)
             {
                 var original = namedRet.OriginalDefinition.ToDisplayString();

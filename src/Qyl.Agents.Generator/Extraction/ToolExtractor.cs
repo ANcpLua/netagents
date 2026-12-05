@@ -10,7 +10,6 @@ internal static class ToolExtractor
     public static DiagnosticFlow<ToolModel> Extract(
         IMethodSymbol method,
         Compilation compilation,
-        AwaitableContext awaitable,
         CancellationToken cancellationToken)
     {
         var guardFlow = SemanticGuard.ForMethod(method)
@@ -23,7 +22,7 @@ internal static class ToolExtractor
         if (guardFlow.IsFailed)
             return DiagnosticFlow.Fail<ToolModel>(guardFlow.Diagnostics);
 
-        var (returnKind, resultTypeFqn) = ClassifyReturnType(method, awaitable);
+        var (returnKind, resultTypeFqn) = ClassifyReturnType(method);
 
         if (returnKind is null)
             return DiagnosticFlow.Fail<ToolModel>(DiagnosticInfo.Create(
@@ -72,19 +71,19 @@ internal static class ToolExtractor
     }
 
     private static (ReturnKind? Kind, string ResultFqn) ClassifyReturnType(
-        IMethodSymbol method, AwaitableContext awaitable)
+        IMethodSymbol method)
     {
         if (method.ReturnsVoid)
             return (ReturnKind.Void, string.Empty);
 
         var ret = method.ReturnType;
 
-        if (awaitable.IsTaskLike(ret))
+        if (ret.IsTaskType())
         {
             if (ret is not INamedTypeSymbol namedRet)
                 return (null, string.Empty);
 
-            var resultType = awaitable.GetTaskResultType(ret);
+            var resultType = ret.GetTaskResultType();
             var original = namedRet.OriginalDefinition.ToDisplayString();
             var isValueTask = original.StartsWith("System.Threading.Tasks.ValueTask", StringComparison.Ordinal);
 
