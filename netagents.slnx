@@ -13,7 +13,6 @@
     </Folder>
     <Folder Name="/.github/">
         <File Path=".github/dependabot.yml"/>
-        <File Path=".github/workflows/auto-merge.yml"/>
         <File Path=".github/workflows/nuget-publish.yml"/>
     </Folder>
 </Solution>
