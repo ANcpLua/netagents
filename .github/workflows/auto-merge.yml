@@ -1,11 +1,7 @@
 name: Auto-merge
 
-# Runs on pull_request, not pull_request_target: runs on pull_request_target have ended in
-# startup_failure on every pull request since about 2026-12-04 (public ANcpLua repositories).
-# For Dependabot and same-repository pull requests GITHUB_TOKEN gets the write permissions
-# declared below; a pull request from a fork gets a read-only token.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
   pull_request_review:
     types: [submitted]
