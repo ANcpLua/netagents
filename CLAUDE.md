@@ -6,6 +6,26 @@
 
 This is the source of truth for `netagents`, the `.agents` package manager and compile-time MCP server source generator.
 
+## State and direction (2026-12-09)
+
+Under heavy development and not a current focus. Keep the repository healthy (the gate below green,
+`main` pushed, the last tag published) and take on nothing larger without an order for it. The move
+to the .NET 11 SDK and the releases 0.3.0 and 0.3.1 of 2026-12-09 were routine maintenance, not the
+start of new work.
+
+Planned, each a large piece of work that waits for its own order:
+
+- Build the core on Microsoft Agent Framework. Its Anthropic provider samples are the starting point:
+  `github.com/microsoft/agent-framework`, `dotnet/samples/02-agents/AgentProviders/anthropic`.
+- Remove the Qyl parts (`Qyl.Agents`, `Qyl.Agents.Abstractions`, `Qyl.Agents.Generator`,
+  `Qyl.ChatKit`). qyl is archived, and nami is to work without that dependency.
+- Rewrite this file for that state, and add a `GEMINI.md` when agy works here.
+
+Publishing goes through nuget.org trusted publishing. The policy `netagents` (repository
+`ANcpLua/netagents`, workflow `nuget-publish.yml`, environment `nuget`, packages `NetAgents` and
+`Qyl.Agents*`) was created on 2026-12-09, after the release of 0.3.0 failed with "No matching trust
+policy". A package under another ID needs that policy widened on nuget.org first.
+
 ## Hard rules
 
 - Prefer the existing CLI, generator, runtime, and symlink patterns before inventing new abstractions.
