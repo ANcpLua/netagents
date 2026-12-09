@@ -18,7 +18,8 @@ Planned, each a large piece of work that waits for its own order:
 - Build the core on Microsoft Agent Framework. Its Anthropic provider samples are the starting point:
   `github.com/microsoft/agent-framework`, `dotnet/samples/02-agents/AgentProviders/anthropic`.
 - Remove the Qyl parts (`Qyl.Agents`, `Qyl.Agents.Abstractions`, `Qyl.Agents.Generator`,
-  `Qyl.ChatKit`). qyl is archived, and nami is to work without that dependency.
+  `Qyl.ChatKit`). qyl is archived. nami, which is headed for the Claude Directory, references neither
+  them nor netagents (checked 2026-12-09 at nami `4ad5853`) and is to stay free of that dependency.
 - Rewrite this file for that state, and add a `GEMINI.md` when agy works here.
 
 Publishing goes through nuget.org trusted publishing. The policy `netagents` (repository
