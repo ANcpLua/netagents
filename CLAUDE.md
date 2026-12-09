@@ -15,6 +15,14 @@ Planned, a large piece of work that waits for its own order: build the core on M
 Framework. Its Anthropic provider samples are the starting point: `github.com/microsoft/agent-framework`,
 `dotnet/samples/02-agents/AgentProviders/anthropic`. Add a `GEMINI.md` when agy works here.
 
+The hard part of that work is Native AOT. The CLI is published with `PublishAot` (Release, in
+`NetAgents.csproj`), and the MCP generator exists because it needs no reflection. Reported on
+2026-12-09 and not measured in this repository yet: Microsoft Agent Framework's telemetry brings in
+.NET telemetry packages, parts of which break Native AOT. So the generator stays until a
+replacement publishes with AOT and no trim or AOT warnings. Before a framework package goes in, see
+what it brings into the graph with RefTrace (`ref why <package>`, the `debug-trace` skill) and
+publish the CLI with AOT.
+
 The MCP generator, its attributes and its runtime carry the IDs `NetAgents.Mcp.Generator`,
 `NetAgents.Mcp.Abstractions` and `NetAgents.Mcp` since 0.4.0 (2026-12-09). The IDs they were
 published under before are no longer pushed from here. nami references nothing from this
