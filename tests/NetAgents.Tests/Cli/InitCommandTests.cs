@@ -48,7 +48,7 @@ public sealed class InitCommandTests
         var config = await ConfigLoader.LoadAsync(scope.ConfigPath, CT);
         config.Skills.Should().ContainSingle();
         var skill = config.Skills[0].Should().BeOfType<RegularSkillDependency>().Which;
-        skill.Name.Should().Be("netagents");
+        skill.Name.Should().Be("dotagents");
         skill.Source.Should().Be("getsentry/dotagents");
     }
 

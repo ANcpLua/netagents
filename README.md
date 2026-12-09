@@ -46,7 +46,7 @@ The generator produces MCP dispatch and metadata at build time. The runtime pack
 
 ```bash
 netagents init
-netagents add getsentry/dotagents
+netagents add getsentry/dotagents dotagents-qa
 netagents install
 ```
 

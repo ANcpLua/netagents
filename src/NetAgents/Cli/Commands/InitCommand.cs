@@ -18,7 +18,9 @@ public sealed record InitOptions(
 public static class InitCommand
 {
     private const string PostMergeMarker = "# netagents:post-merge";
-    private static readonly SkillEntry BootstrapSkill = new("netagents", "getsentry/dotagents");
+    // The skill getsentry/dotagents ships is named "dotagents". Until 0.3.0 this entry said "netagents",
+    // which that repository does not have, so `install` and `doctor` failed after a fresh `init`.
+    private static readonly SkillEntry BootstrapSkill = new("dotagents", "getsentry/dotagents");
 
     private static readonly string PostMergeSnippet = $"""
 
