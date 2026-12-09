@@ -1,15 +1,14 @@
 <Solution>
     <Folder Name="/src/">
         <Project Path="src/NetAgents/NetAgents.csproj"/>
-        <Project Path="src/Qyl.Agents.Abstractions/Qyl.Agents.Abstractions.csproj"/>
-        <Project Path="src/Qyl.Agents.Generator/Qyl.Agents.Generator.csproj"/>
-        <Project Path="src/Qyl.Agents/Qyl.Agents.csproj"/>
-        <Project Path="src/Qyl.ChatKit/Qyl.ChatKit.csproj"/>
+        <Project Path="src/NetAgents.Mcp.Abstractions/NetAgents.Mcp.Abstractions.csproj"/>
+        <Project Path="src/NetAgents.Mcp.Generator/NetAgents.Mcp.Generator.csproj"/>
+        <Project Path="src/NetAgents.Mcp/NetAgents.Mcp.csproj"/>
     </Folder>
     <Folder Name="/tests/">
         <Project Path="tests/NetAgents.Tests/NetAgents.Tests.csproj"/>
-        <Project Path="tests/Qyl.Agents.Generator.Tests/Qyl.Agents.Generator.Tests.csproj"/>
-        <Project Path="tests/Qyl.Agents.Tests/Qyl.Agents.Tests.csproj"/>
+        <Project Path="tests/NetAgents.Mcp.Generator.Tests/NetAgents.Mcp.Generator.Tests.csproj"/>
+        <Project Path="tests/NetAgents.Mcp.Tests/NetAgents.Mcp.Tests.csproj"/>
     </Folder>
     <Folder Name="/.github/">
         <File Path=".github/dependabot.yml"/>

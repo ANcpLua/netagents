@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- ANcpLua.Roslyn.Utilities.Testing targets net11.0 since its 5.0.0 (2026-11-23), so the tests run on .NET 11; the packages keep their targets. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2"/>
+    <PackageReference Include="AwesomeAssertions"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\ANcpLua.Roslyn.Utilities\src\ANcpLua.Roslyn.Utilities.Testing\ANcpLua.Roslyn.Utilities.Testing.csproj"/>
+    <ProjectReference Include="..\..\src\NetAgents.Mcp.Generator\NetAgents.Mcp.Generator.csproj"/>
+    <ProjectReference Include="..\..\src\NetAgents.Mcp.Abstractions\NetAgents.Mcp.Abstractions.csproj"/>
+  </ItemGroup>
+</Project>

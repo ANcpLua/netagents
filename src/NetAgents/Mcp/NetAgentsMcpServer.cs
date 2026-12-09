@@ -3,7 +3,6 @@ namespace NetAgents.Mcp;
 using System.ComponentModel;
 using System.Text.Json;
 using Cli.Commands;
-using Qyl.Agents;
 
 [McpServer("netagents", Version = "1.2.0")]
 public partial class NetAgentsMcpServer

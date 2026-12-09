@@ -1,7 +1,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NetAgents?label=NetAgents&color=0891B2)](https://www.nuget.org/packages/NetAgents/)
-[![NuGet](https://img.shields.io/nuget/v/Qyl.Agents.Abstractions?label=Abstractions&color=7C3AED)](https://www.nuget.org/packages/Qyl.Agents.Abstractions/)
-[![NuGet](https://img.shields.io/nuget/v/Qyl.Agents.Generator?label=Generator&color=D97706)](https://www.nuget.org/packages/Qyl.Agents.Generator/)
-[![NuGet](https://img.shields.io/nuget/v/Qyl.Agents?label=Runtime&color=059669)](https://www.nuget.org/packages/Qyl.Agents/)
+[![NuGet](https://img.shields.io/nuget/v/NetAgents.Mcp.Abstractions?label=Abstractions&color=7C3AED)](https://www.nuget.org/packages/NetAgents.Mcp.Abstractions/)
+[![NuGet](https://img.shields.io/nuget/v/NetAgents.Mcp.Generator?label=Generator&color=D97706)](https://www.nuget.org/packages/NetAgents.Mcp.Generator/)
+[![NuGet](https://img.shields.io/nuget/v/NetAgents.Mcp?label=Runtime&color=059669)](https://www.nuget.org/packages/NetAgents.Mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 # netagents
@@ -13,9 +13,9 @@
 | Package | Purpose |
 |---------|---------|
 | `NetAgents` | CLI tool for bootstrapping, installing, syncing, and trusting `.agents` skill repositories |
-| `Qyl.Agents.Abstractions` | `[McpServer]` and `[Tool]` marker attributes (`netstandard2.0`) |
-| `Qyl.Agents.Generator` | Source generator that emits MCP dispatch, schema, metadata, and OTel instrumentation |
-| `Qyl.Agents` | Runtime: MCP transport, protocol handler, HTTP hosting, well-known discovery |
+| `NetAgents.Mcp.Abstractions` | `[McpServer]` and `[Tool]` marker attributes (`netstandard2.0`) |
+| `NetAgents.Mcp.Generator` | Source generator that emits MCP dispatch, schema, metadata, and OTel instrumentation |
+| `NetAgents.Mcp` | Runtime: MCP transport, protocol handler, HTTP hosting, well-known discovery |
 
 ## Installation
 
@@ -24,15 +24,15 @@
 dotnet tool install --global NetAgents
 
 # MCP server libraries
-dotnet add package Qyl.Agents.Abstractions
-dotnet add package Qyl.Agents.Generator
-dotnet add package Qyl.Agents
+dotnet add package NetAgents.Mcp.Abstractions
+dotnet add package NetAgents.Mcp.Generator
+dotnet add package NetAgents.Mcp
 ```
 
 ## Quick Start
 
 ```csharp
-using Qyl.Agents;
+using NetAgents.Mcp;
 
 [McpServer("calc-server")]
 public partial class CalcServer

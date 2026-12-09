@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- All test projects run on .NET 11, the runtime of the SDK in global.json; see Qyl.Agents.Generator.Tests. -->
+    <!-- All test projects run on .NET 11, the runtime of the SDK in global.json; see NetAgents.Mcp.Generator.Tests. -->
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>

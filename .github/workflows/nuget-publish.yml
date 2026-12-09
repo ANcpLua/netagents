@@ -72,9 +72,9 @@ jobs:
       - name: Pack
         working-directory: ANcpLua-netagents
         run: |
-          dotnet pack src/Qyl.Agents.Abstractions/Qyl.Agents.Abstractions.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
-          dotnet pack src/Qyl.Agents.Generator/Qyl.Agents.Generator.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
-          dotnet pack src/Qyl.Agents/Qyl.Agents.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
+          dotnet pack src/NetAgents.Mcp.Abstractions/NetAgents.Mcp.Abstractions.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
+          dotnet pack src/NetAgents.Mcp.Generator/NetAgents.Mcp.Generator.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
+          dotnet pack src/NetAgents.Mcp/NetAgents.Mcp.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
           dotnet pack src/NetAgents/NetAgents.csproj -c Release -o artifacts -p:Version=${{ needs.version.outputs.version }} --no-build
         env:
           CI: true
@@ -108,14 +108,14 @@ jobs:
         run: dotnet test --project tests/NetAgents.Tests/NetAgents.Tests.csproj -c Release -p:Version=${{ needs.version.outputs.version }}
         env:
           CI: true
-      - name: Test Qyl.Agents.Generator
+      - name: Test NetAgents.Mcp.Generator
         working-directory: ANcpLua-netagents
-        run: dotnet test --project tests/Qyl.Agents.Generator.Tests/Qyl.Agents.Generator.Tests.csproj -c Release -p:Version=${{ needs.version.outputs.version }}
+        run: dotnet test --project tests/NetAgents.Mcp.Generator.Tests/NetAgents.Mcp.Generator.Tests.csproj -c Release -p:Version=${{ needs.version.outputs.version }}
         env:
           CI: true
-      - name: Test Qyl.Agents
+      - name: Test NetAgents.Mcp
         working-directory: ANcpLua-netagents
-        run: dotnet test --project tests/Qyl.Agents.Tests/Qyl.Agents.Tests.csproj -c Release -p:Version=${{ needs.version.outputs.version }}
+        run: dotnet test --project tests/NetAgents.Mcp.Tests/NetAgents.Mcp.Tests.csproj -c Release -p:Version=${{ needs.version.outputs.version }}
         env:
           CI: true
 

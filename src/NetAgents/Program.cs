@@ -2,7 +2,7 @@ using System.Reflection;
 using NetAgents.Cli;
 using NetAgents.Cli.Commands;
 using NetAgents.Mcp;
-using Qyl.Agents.Hosting;
+using NetAgents.Mcp.Hosting;
 
 var rawArgs = Environment.GetCommandLineArgs().Skip(1).ToArray();
 
