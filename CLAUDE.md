@@ -8,31 +8,36 @@ This is the source of truth for `netagents`, the `.agents` package manager and c
 
 ## State and direction (2026-12-09)
 
-Under heavy development and not a current focus. Keep the repository healthy (the gate below green,
-`main` pushed, the last tag published) and take on nothing larger without an order for it.
+Paused until nami is a finished product; the next version of netagents is designed with nami in
+mind. Until an order says otherwise, keep the repository as it is: no features, no refactoring, no
+framework adoption. The README says the same to outside readers, and Dependabot's version updates
+are switched off in `.github/dependabot.yml` (`open-pull-requests-limit: 0`); switch them back on
+when work resumes.
 
-Planned, a large piece of work that waits for its own order: build the core on Microsoft Agent
-Framework. Its Anthropic provider samples are the starting point: `github.com/microsoft/agent-framework`,
-`dotnet/samples/02-agents/AgentProviders/anthropic`. Add a `GEMINI.md` when agy works here.
+What is known for the restart:
 
-The hard part of that work is Native AOT. The CLI is published with `PublishAot` (Release, in
-`NetAgents.csproj`), and the MCP generator exists because it needs no reflection. Reported on
-2026-12-09 and not measured in this repository yet: Microsoft Agent Framework's telemetry brings in
-.NET telemetry packages, parts of which break Native AOT. So the generator stays until a
-replacement publishes with AOT and no trim or AOT warnings. Before a framework package goes in, see
-what it brings into the graph with RefTrace (`ref why <package>`, the `debug-trace` skill) and
-publish the CLI with AOT.
-
-The MCP generator, its attributes and its runtime carry the IDs `NetAgents.Mcp.Generator`,
-`NetAgents.Mcp.Abstractions` and `NetAgents.Mcp` since 0.4.0 (2026-12-09). The IDs they were
-published under before are no longer pushed from here. nami references nothing from this
-repository (checked 2026-12-09 at nami `4ad5853`).
+- Direction: build the core on Microsoft Agent Framework, starting from its Anthropic provider
+  samples (`github.com/microsoft/agent-framework`, `dotnet/samples/02-agents/AgentProviders/anthropic`).
+- Native AOT decides what can come in. The CLI is published with `PublishAot` (Release, in
+  `NetAgents.csproj`). A telemetry package is not an AOT problem as such: measured with RefTrace on
+  2026-12-09 (`ref aot inspect`), the `net11.0` builds of OpenTelemetry, OpenTelemetry.Api,
+  OpenTelemetry.Extensions.Hosting and OpenTelemetry.Exporter.OpenTelemetryProtocol 1.21.0 all
+  declare AOT compatibility, and nami's AOT-published project references the last two. Which
+  packages Microsoft Agent Framework brings in, and whether any of them breaks AOT, is not
+  measured. Check each one before it goes in: `ref why <package>` for what brings it into the
+  graph, `ref aot inspect <dll>` for its declaration, `ref aot publish <project>` for the proof.
+- The test stack (xunit v3, AwesomeAssertions) is out of date against the other repositories,
+  which test with MSTest on Microsoft.Testing.Platform; replace it when work resumes.
+- The MCP generator, its attributes and its runtime carry the IDs `NetAgents.Mcp.Generator`,
+  `NetAgents.Mcp.Abstractions` and `NetAgents.Mcp` since 0.4.0. Whether they stay or give way to
+  the framework is part of the restart, not decided now. The CLI's `mcp serve` is their only user
+  here.
+- nami references nothing from this repository (checked at nami `4ad5853`).
 
 Publishing goes through nuget.org trusted publishing: the policy `netagents` covers the repository
 `ANcpLua/netagents`, the workflow `nuget-publish.yml`, the environment `nuget` and every package ID
-that starts with `NetAgents`. It was created on 2026-12-09, after a release failed with "No matching
-trust policy". A package ID outside that prefix needs the policy changed on nuget.org, which the
-agent doing the release does itself.
+that starts with `NetAgents`. A package ID outside that prefix needs the policy changed on
+nuget.org, which the agent doing the release does itself.
 
 ## Hard rules
 

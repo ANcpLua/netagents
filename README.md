@@ -4,6 +4,10 @@
 [![NuGet](https://img.shields.io/nuget/v/NetAgents.Mcp?label=Runtime&color=059669)](https://www.nuget.org/packages/NetAgents.Mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> **Status (2026-12-09): work in progress, paused until nami is finished.** The next version of
+> netagents will be designed with nami in mind. The published packages work as described below;
+> no new features land here until then.
+
 # netagents
 
 `.agents` package manager and compile-time MCP server source generator for .NET.

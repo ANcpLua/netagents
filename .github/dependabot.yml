@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: "dotnet-sdk"
     directory: "/"
+    open-pull-requests-limit: 0  # paused until nami is finished (2026-12-09)
     schedule:
       interval: "weekly"
       day: "wednesday"
@@ -11,6 +12,7 @@ updates:
 
   - package-ecosystem: "nuget"
     directory: "/"
+    open-pull-requests-limit: 0  # paused until nami is finished (2026-12-09)
     schedule:
       interval: "weekly"
     groups:
@@ -19,11 +21,12 @@ updates:
       roslyn:
         patterns: ["Microsoft.CodeAnalysis*"]
       testing:
-        patterns: ["xunit*", "AwesomeAssertions*", "Basic.Reference.Assemblies*"]
+        patterns: ["xunit*", "AwesomeAssertions*"]
       extensions-ai:
         patterns: ["Microsoft.Extensions.AI*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    open-pull-requests-limit: 0  # paused until nami is finished (2026-12-09)
     schedule:
       interval: "weekly"
